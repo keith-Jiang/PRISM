@@ -2,7 +2,6 @@
 title = "Runze Jiang"
 description = "master student at the Peking University."
 favicon = "/1F4AB.svg"
-last_updated = "December 25, 2025"
 
 [author]
 name = "Runze Jiang"
@@ -35,9 +34,6 @@ linkedin = "https://linkedin.com"
 # Show a like button on the about page
 enable_likes = true
 
-# Display all subpages on a single page
-enable_one_page_mode = false
-
 [i18n]
 enabled = true
 locales = ["zh", "en"]
@@ -67,22 +63,22 @@ target = "publications"
 href = "/publications"
 
 [[navigation]]
+title = "Projects"
+type = "page"
+target = "projects"
+href = "/projects"
+
+[[navigation]]
+title = "Experiences"
+type = "page"
+target = "experiences"
+href = "/experiences"
+
+[[navigation]]
 title = "Blogs"
 type = "page"
 target = "blogs"
 href = "/blogs"
-
-[[navigation]]
-title = "Educations"
-type = "page"
-target = "educations"
-href = "/educations"
-
-[[navigation]]
-title = "Internships"
-type = "page"
-target = "internships"
-href = "/internships"
 
 [[navigation]]
 title = "CV"

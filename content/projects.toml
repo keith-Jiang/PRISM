@@ -1,0 +1,15 @@
+type = "card"
+title = "Projects"
+description = "Open Source Contributions."
+
+[[items]]
+logo = "/EAX-logo.svg"
+institution = "EvoAgentX"
+department = "GitHub"
+major = "Self-Evolving Multi-Agent Framework"
+date = "2025.9 - 2026.1"
+link = "https://github.com/ANative-Lab/EvoAgentX"
+github_repo = "ANative-Lab/EvoAgentX"
+github_stars = 3449
+content = "A Self-Evolving Multi-Agent Framework for HowOne AI, featuring automated workflow generation, diverse evolution algorithms, and seamless tool integration."
+tags = ["LLM Agent", "Self-Evolving Agents", "HowOne AI"]

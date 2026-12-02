@@ -21,6 +21,12 @@ filter = "selected"
 limit = 5
 
 [[sections]]
+id = "projects"
+type = "projects"
+title = "精选项目"
+limit = 1
+
+[[sections]]
 id = "blogs"
 type = "notes"
 title = "精选博客"

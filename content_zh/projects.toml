@@ -1,0 +1,15 @@
+type = "card"
+title = "项目"
+description = "开源项目与贡献。"
+
+[[items]]
+logo = "/EAX-logo.svg"
+institution = "EvoAgentX"
+department = "GitHub"
+major = "自进化多智能体框架"
+date = "2025.9 - 2026.1"
+link = "https://github.com/ANative-Lab/EvoAgentX"
+github_repo = "ANative-Lab/EvoAgentX"
+github_stars = 3449
+content = "参与 HowOne AI 自进化多智能体框架开发，涉及自动化工作流生成、多种进化算法与工具集成。"
+tags = ["LLM Agent", "自进化智能体", "HowOne AI"]

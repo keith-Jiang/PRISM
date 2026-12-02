@@ -37,6 +37,7 @@ export interface Publication {
   quartile?: 'Q1' | 'Q2' | 'Q3' | 'Q4';
   bibtex?: string;
   venue?: string;
+  venueTag?: string;
   location?: string;
   awards?: string[];
   featured?: boolean;

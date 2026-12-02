@@ -1,6 +1,8 @@
 import { Publication, PublicationType, ResearchArea } from '@/types/publication';
 import { getConfig } from './config';
 import { getRuntimeI18nConfig } from './i18n/config';
+import { parsePublicationTagList } from './publicationFilters';
+import { comparePublications } from './publicationSort';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const bibtexParse = require('bibtex-parse-js');
@@ -18,6 +20,14 @@ const typeMapping: Record<string, PublicationType> = {
   unpublished: 'preprint',
   misc: 'preprint',
 };
+
+const conferenceNames: Array<[RegExp, string]> = [
+  [/\bICLR\b|International Conference on Learning Representations/i, 'ICLR'],
+  [/\b(?:NeurIPS|NIPS)\b|Neural Information Processing Systems/i, 'NeurIPS'],
+  [/\bICML\b|International Conference on Machine Learning/i, 'ICML'],
+  [/\bACL\b|Association for Computational Linguistics/i, 'ACL'],
+  [/\bAAAI\b|Association for the Advancement of Artificial Intelligence/i, 'AAAI'],
+];
 
 // Convert month names to numbers
 const monthMapping: Record<string, number> = {
@@ -53,8 +63,9 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
     // Determine type
     const type = typeMapping[entry.entryType.toLowerCase()] || 'journal';
 
-    // Parse tags/keywords
-    const keywords = tags.keywords?.split(',').map((k: string) => k.trim()) || [];
+    // Parse display tags and BibTeX keywords independently
+    const keywords = parsePublicationTagList(tags.keywords);
+    const publicationTags = parsePublicationTagList(tags.tags);
 
     // Parse selected field (convert string to boolean)
     const selected = tags.selected === 'true' || tags.selected === 'yes';
@@ -62,22 +73,30 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
     // Parse preview field (remove braces if present)
     const preview = tags.preview?.replace(/[{}]/g, '');
 
+    const journal = cleanBibTeXString(tags.journal).replace(/^arXiv preprint arXiv:(\S+)/i, 'arXiv:$1');
+    const conference = cleanBibTeXString(tags.booktitle);
+    const venue = formatPublicationVenue(conference, journal, year);
+    const venueTag = formatPublicationVenueTag(conference, journal, type, year);
+
     // Create publication object
     const publication: Publication = {
       id: entry.citationKey || tags.id || `pub-${Date.now()}-${index}`,
       title: cleanBibTeXString(tags.title || 'Untitled'),
       authors,
       year,
+      citations: parseInt(tags.citations) || 0,
       month: monthMapping[tags.month?.toLowerCase()] ? String(month) : tags.month,
       type,
       status: 'published',
-      tags: keywords,
+      tags: publicationTags,
       keywords,
       researchArea: detectResearchArea(tags.title, keywords),
 
       // Optional fields
-      journal: cleanBibTeXString(tags.journal),
-      conference: cleanBibTeXString(tags.booktitle),
+      journal,
+      conference,
+      venue,
+      venueTag,
       volume: tags.volume,
       issue: tags.number,
       pages: tags.pages,
@@ -90,7 +109,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       preview,
 
       // Store original BibTeX (excluding custom fields)
-      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code']),
+      bibtex: reconstructBibTeX(entry, ['selected', 'citations', 'preview', 'description', 'keywords', 'tags', 'code']),
     };
 
     // Clean up undefined fields
@@ -101,21 +120,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
     });
 
     return publication;
-  }).sort((a: Publication, b: Publication) => {
-    // Sort by year (descending), then by month if available
-    if (b.year !== a.year) return b.year - a.year;
-
-    // For month comparison, treat missing months as January (1) to ensure they appear last within the year
-    const monthA = typeof a.month === 'string' ?
-      (monthMapping[a.month.toLowerCase()] || parseInt(a.month) || 1) :
-      (a.month || 1);
-    const monthB = typeof b.month === 'string' ?
-      (monthMapping[b.month.toLowerCase()] || parseInt(b.month) || 1) :
-      (b.month || 1);
-
-    // Sort by month descending (December to January)
-    return monthB - monthA;
-  });
+  }).sort(comparePublications);
 }
 
 function getHighlightNames(locale?: string): string[] {
@@ -261,6 +266,23 @@ function cleanBibTeXString(str?: string): string {
   cleaned = cleaned.replace(/\s+/g, ' ').trim();
 
   return cleaned;
+}
+
+function formatPublicationVenue(conference: string, journal: string, year: number): string {
+  if (journal.startsWith('arXiv:')) return journal;
+
+  const venue = conference || journal;
+  return venue ? `${venue} ${year}` : String(year);
+}
+
+function formatPublicationVenueTag(conference: string, journal: string, type: PublicationType, year: number): string {
+  if (journal.startsWith('arXiv:')) return 'Preprint';
+
+  const venue = conference || journal;
+  const matchedConference = conferenceNames.find(([pattern]) => pattern.test(venue));
+  if (matchedConference) return `${matchedConference[1]} ${year}`;
+
+  return type.charAt(0).toUpperCase() + type.slice(1).replace('-', ' ');
 }
 
 function detectResearchArea(title: string, keywords: string[]): ResearchArea {

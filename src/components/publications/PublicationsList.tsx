@@ -7,29 +7,32 @@ import {
     FunnelIcon,
     CalendarIcon,
     BookOpenIcon,
+    TagIcon,
     ClipboardDocumentIcon,
     DocumentTextIcon,
-    ArrowUpRightIcon
+    CodeBracketIcon
 } from '@heroicons/react/24/outline';
 import { Publication } from '@/types/publication';
 import { PublicationPageConfig } from '@/types/page';
 import { cn } from '@/lib/utils';
 import { useMessages } from '@/lib/i18n/useMessages';
 import { useLocaleStore } from '@/lib/stores/localeStore';
+import { filterPublications, getPublicationTags } from '@/lib/publicationFilters';
+import PublicationVenueTag from '@/components/publications/PublicationVenueTag';
 
 interface PublicationsListProps {
     config: PublicationPageConfig;
     publications: Publication[];
-    embedded?: boolean;
 }
 
-export default function PublicationsList({ config, publications, embedded = false }: PublicationsListProps) {
+export default function PublicationsList({ config, publications }: PublicationsListProps) {
     const messages = useMessages();
     const locale = useLocaleStore((state) => state.locale);
     const isChinese = locale === 'zh';
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedYear, setSelectedYear] = useState<number | 'all'>('all');
     const [selectedType, setSelectedType] = useState<string | 'all'>('all');
+    const [selectedTag, setSelectedTag] = useState<string | 'all'>('all');
     const [showFilters, setShowFilters] = useState(false);
     const [expandedBibtexId, setExpandedBibtexId] = useState<string | null>(null);
     const [expandedAbstractId, setExpandedAbstractId] = useState<string | null>(null);
@@ -45,21 +48,13 @@ export default function PublicationsList({ config, publications, embedded = fals
         return uniqueTypes.sort();
     }, [publications]);
 
+    const tags = useMemo(() => getPublicationTags(publications), [publications]);
+
     // Filter publications
-    const filteredPublications = useMemo(() => {
-        return publications.filter(pub => {
-            const matchesSearch =
-                pub.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                pub.authors.some(author => author.name.toLowerCase().includes(searchQuery.toLowerCase())) ||
-                pub.journal?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                pub.conference?.toLowerCase().includes(searchQuery.toLowerCase());
-
-            const matchesYear = selectedYear === 'all' || pub.year === selectedYear;
-            const matchesType = selectedType === 'all' || pub.type === selectedType;
-
-            return matchesSearch && matchesYear && matchesType;
-        });
-    }, [publications, searchQuery, selectedYear, selectedType]);
+    const filteredPublications = useMemo(
+        () => filterPublications(publications, searchQuery, selectedYear, selectedType, selectedTag),
+        [publications, searchQuery, selectedYear, selectedType, selectedTag]
+    );
 
     return (
         <motion.div
@@ -67,10 +62,10 @@ export default function PublicationsList({ config, publications, embedded = fals
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
         >
-            <header className={embedded ? 'mb-5' : 'mb-8'}>
-                <h1 className={`${embedded ? 'text-2xl' : 'text-4xl sm:text-5xl'} font-serif font-bold text-primary mb-4 tracking-tight`}>{config.title}</h1>
+            <header className="mb-8">
+                <h1 className="text-4xl sm:text-5xl font-serif font-bold text-primary mb-4 tracking-tight">{config.title}</h1>
                 {config.description && (
-                    <p className={`${embedded ? 'text-base' : 'text-lg'} text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed`}>
+                    <p className="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed">
                         {config.description}
                     </p>
                 )}
@@ -181,6 +176,40 @@ export default function PublicationsList({ config, publications, embedded = fals
                                         ))}
                                     </div>
                                 </div>
+
+                                {/* Tag Filter */}
+                                <div className="space-y-2">
+                                    <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300 flex items-center">
+                                        <TagIcon className="h-4 w-4 mr-1" /> {messages.publications.tags}
+                                    </label>
+                                    <div className="flex flex-wrap gap-2">
+                                        <button
+                                            onClick={() => setSelectedTag('all')}
+                                            className={cn(
+                                                "rounded-full px-3 py-1.5 text-xs font-mono transition-colors",
+                                                selectedTag === 'all'
+                                                    ? "bg-accent text-white"
+                                                    : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-primary"
+                                            )}
+                                        >
+                                            {messages.common.all}
+                                        </button>
+                                        {tags.map(tag => (
+                                            <button
+                                                key={tag}
+                                                onClick={() => setSelectedTag(tag)}
+                                                className={cn(
+                                                    "rounded-full px-3 py-1.5 text-xs font-mono transition-colors",
+                                                    selectedTag === tag
+                                                        ? "bg-accent text-white"
+                                                        : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-primary"
+                                                )}
+                                            >
+                                                {tag}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
                             </div>
                         </motion.div>
                     )}
@@ -200,20 +229,20 @@ export default function PublicationsList({ config, publications, embedded = fals
                     filteredPublications.map((pub, index) => (
                         <article
                             key={pub.id}
-                            className="grid grid-cols-[2rem_minmax(0,1fr)_auto] sm:grid-cols-[3rem_minmax(0,1fr)_auto] gap-3 sm:gap-5 py-7 border-b border-neutral-200 dark:border-neutral-800"
+                            className="grid grid-cols-[2rem_minmax(0,1fr)] sm:grid-cols-[3rem_minmax(0,1fr)] gap-3 sm:gap-5 py-7 border-b border-neutral-200 dark:border-neutral-800"
                         >
                             <span className="font-mono text-xs text-neutral-400 pt-2">
                                 {String(index + 1).padStart(2, '0')}
                             </span>
                             <div className="min-w-0">
-                                <h3 className={`${embedded ? 'text-lg' : 'text-xl sm:text-2xl'} font-serif font-semibold text-primary leading-snug mb-3`}>
+                                <h3 className="text-xl sm:text-2xl font-serif font-semibold text-primary leading-snug mb-3">
                                     {(pub.url || pub.doi) ? (
                                         <a href={pub.url || `https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
                                             {pub.title}
                                         </a>
                                     ) : pub.title}
                                 </h3>
-                                <p className={`${embedded ? 'text-sm' : 'text-sm sm:text-base'} text-neutral-600 dark:text-neutral-400 leading-relaxed mb-2`}>
+                                <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed mb-2">
                                     {pub.authors.map((author, idx) => (
                                         <span key={idx}>
                                             <span className={`${author.isHighlighted ? 'font-semibold text-accent' : ''} ${author.isCoAuthor ? `underline underline-offset-4 ${author.isHighlighted ? 'decoration-accent' : 'decoration-neutral-400'}` : ''}`}>
@@ -226,8 +255,9 @@ export default function PublicationsList({ config, publications, embedded = fals
                                         </span>
                                     ))}
                                 </p>
-                                <p className="text-xs sm:text-sm font-mono text-neutral-500 mb-3">
-                                    {pub.journal || pub.conference} {pub.year}
+                                <p className="mb-3 text-xs sm:text-sm font-mono leading-relaxed text-neutral-500">
+                                    <PublicationVenueTag label={pub.venueTag} />
+                                    <span>{pub.venue}</span>
                                 </p>
 
                                 {pub.description && (
@@ -237,26 +267,6 @@ export default function PublicationsList({ config, publications, embedded = fals
                                 )}
 
                                 <div className="flex flex-wrap gap-2 mt-auto">
-                                    {(pub.url || pub.doi) && (
-                                        <a
-                                            href={pub.url || `https://doi.org/${pub.doi}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
-                                        >
-                                            {pub.url ? 'Paper' : 'DOI'}
-                                        </a>
-                                    )}
-                                    {pub.code && (
-                                        <a
-                                            href={pub.code}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
-                                        >
-                                            {messages.publications.code}
-                                        </a>
-                                    )}
                                     {pub.abstract && (
                                         <button
                                             onClick={() => setExpandedAbstractId(expandedAbstractId === pub.id ? null : pub.id)}
@@ -284,6 +294,17 @@ export default function PublicationsList({ config, publications, embedded = fals
                                             <BookOpenIcon className="h-3 w-3 mr-1.5" />
                                             {messages.publications.bibtex}
                                         </button>
+                                    )}
+                                    {pub.code && (
+                                        <a
+                                            href={pub.code}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
+                                        >
+                                            <CodeBracketIcon className="h-3 w-3 mr-1.5" />
+                                            {messages.publications.code}
+                                        </a>
                                     )}
                                 </div>
 
@@ -330,11 +351,6 @@ export default function PublicationsList({ config, publications, embedded = fals
                                     ) : null}
                                 </AnimatePresence>
                             </div>
-                            {(pub.url || pub.doi) && (
-                                <a href={pub.url || `https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" aria-label={pub.title} className="self-start mt-2 text-neutral-400 hover:text-accent transition-colors">
-                                    <ArrowUpRightIcon className="h-5 w-5" />
-                                </a>
-                            )}
                         </article>
                     ))
                 )}

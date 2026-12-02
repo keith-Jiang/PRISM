@@ -2,17 +2,16 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 import { Publication } from '@/types/publication';
 import { useMessages } from '@/lib/i18n/useMessages';
+import PublicationVenueTag from '@/components/publications/PublicationVenueTag';
 
 interface SelectedPublicationsProps {
     publications: Publication[];
     title?: string;
-    enableOnePageMode?: boolean;
 }
 
-export default function SelectedPublications({ publications, title, enableOnePageMode = false }: SelectedPublicationsProps) {
+export default function SelectedPublications({ publications, title }: SelectedPublicationsProps) {
     const messages = useMessages();
     const resolvedTitle = title || messages.home.selectedPublications;
 
@@ -25,7 +24,7 @@ export default function SelectedPublications({ publications, title, enableOnePag
             <div className="flex items-center justify-between mb-4">
                 <h2 className="text-2xl font-serif font-bold text-primary">{resolvedTitle}</h2>
                 <Link
-                    href={enableOnePageMode ? "/#publications" : "/publications"}
+                    href="/publications"
                     prefetch={true}
                     className="text-accent hover:text-accent-dark text-sm font-medium"
                 >
@@ -57,20 +56,11 @@ export default function SelectedPublications({ publications, title, enableOnePag
                                         </span>
                                     ))}
                                 </p>
-                                <p className="text-xs text-neutral-500 font-mono mb-2">
-                                    {pub.journal || pub.conference}
+                                <p className="mb-2 text-xs leading-relaxed text-neutral-500 font-mono">
+                                    <PublicationVenueTag label={pub.venueTag} />
+                                    <span>{pub.venue}</span>
                                 </p>
-                                {pub.description && (
-                                    <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                                        {pub.description}
-                                    </p>
-                                )}
                             </div>
-                            {(pub.url || pub.doi) && (
-                                <a href={pub.url || `https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" aria-label={pub.title} className="flex-shrink-0 mt-1 text-neutral-300 hover:text-accent transition-colors">
-                                    <ArrowUpRightIcon className="h-4 w-4" />
-                                </a>
-                            )}
                         </div>
                     </article>
                 ))}

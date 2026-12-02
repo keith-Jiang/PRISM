@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowLeftIcon, ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
+import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import ReactMarkdown from 'react-markdown';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
@@ -67,12 +67,12 @@ export default function BlogPostContent({ dataByLocale, defaultLocale }: BlogPos
                     <div className="flex flex-wrap gap-3">
                         {post.paper && (
                             <a href={post.paper} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
-                                {isChinese ? '阅读论文' : 'Read paper'}<ArrowTopRightOnSquareIcon className="h-4 w-4" />
+                                {isChinese ? '阅读论文' : 'Read paper'}
                             </a>
                         )}
                         {post.code && (
                             <a href={post.code} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
-                                {isChinese ? '查看代码' : 'View code'}<ArrowTopRightOnSquareIcon className="h-4 w-4" />
+                                {isChinese ? '查看代码' : 'View code'}
                             </a>
                         )}
                     </div>

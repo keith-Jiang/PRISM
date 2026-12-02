@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 import { BlogPost } from '@/types/page';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 
@@ -40,7 +39,6 @@ export default function BlogsPreview({ posts, title }: BlogsPreviewProps) {
                                     {post.date}{post.reading_time ? ` · ${post.reading_time}` : ''}
                                 </p>
                             </div>
-                            <ArrowUpRightIcon className="h-4 w-4 flex-shrink-0 mt-1 text-neutral-300 group-hover:text-accent transition-colors" />
                         </div>
                     </Link>
                 ))}

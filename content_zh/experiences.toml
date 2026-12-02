@@ -1,0 +1,47 @@
+type = "card"
+title = "经历"
+description = "教育背景与科研、实习经历。"
+
+[[items]]
+section = "教育经历"
+logo = "/pku-logo.png"
+institution = "北京大学"
+department = "数学科学学院"
+major = "数据科学"
+degree = "理学硕士"
+date = "2025 - 至今"
+link = "https://www.pku.edu.cn/"
+content = "导师：黄文彬教授。研究方向：大模型知识机理与 LLM Agent。"
+
+[[items]]
+section = "教育经历"
+logo = "/dut-logo.png"
+institution = "大连理工大学"
+department = "数学科学学院"
+major = "数学与应用数学"
+degree = "理学学士"
+date = "2021 - 2025"
+link = "https://www.dlut.edu.cn/"
+content = "绩点：91.01/100，排名：1/61。荣誉：国家奖学金（2023）、辽宁省优秀毕业生（2025）、Kaggle 银牌（Top 5%），Optiver - Trading at the Close（2023）。"
+
+[[items]]
+section = "实习经历"
+logo = "/aaig-logo.png"
+institution = "阿里巴巴集团"
+department = "阿里巴巴人工智能治理与可持续发展实验室（AAIG），阿里巴巴安全部"
+major = "人工智能安全与治理"
+degree = "研究型实习生"
+date = "2026.1 - 至今"
+link = "https://s.alibaba.com/aaig"
+content = "专注于安全、可靠、可信的人工智能研究。"
+
+[[items]]
+section = "实习经历"
+logo = "/bimsa-logo.png"
+institution = "Q-Lab"
+department = "北京雁栖湖应用数学研究院（BIMSA）"
+major = "大语言模型与开放信息抽取"
+degree = "研究型实习生"
+date = "2025.3 - 2025.9"
+link = "https://qingyan-qlab.github.io/"
+content = "导师为孙明明研究员，主要研究开放信息抽取（OIE），探索大语言模型与结构化知识表示的结合。"

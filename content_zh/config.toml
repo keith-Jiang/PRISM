@@ -1,7 +1,6 @@
 [site]
 title = "姜润泽"
 description = "北京大学硕士研究生个人主页。"
-last_updated = "2025年12月25日"
 
 [author]
 name = "姜润泽"
@@ -27,22 +26,22 @@ target = "publications"
 href = "/publications"
 
 [[navigation]]
+title = "项目"
+type = "page"
+target = "projects"
+href = "/projects"
+
+[[navigation]]
+title = "经历"
+type = "page"
+target = "experiences"
+href = "/experiences"
+
+[[navigation]]
 title = "博客"
 type = "page"
 target = "blogs"
 href = "/blogs"
-
-[[navigation]]
-title = "教育经历"
-type = "page"
-target = "educations"
-href = "/educations"
-
-[[navigation]]
-title = "实习经历"
-type = "page"
-target = "internships"
-href = "/internships"
 
 [[navigation]]
 title = "简历"

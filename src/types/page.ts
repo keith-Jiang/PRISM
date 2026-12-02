@@ -16,11 +16,14 @@ export interface TextPageConfig extends BasePageConfig {
 
 export interface CardItem {
     title: string;
+    section?: string;
     subtitle?: string;
     date?: string;
     content?: string;
     tags?: string[];
     link?: string;
+    github_repo?: string;
+    github_stars?: number;
     image?: string;
     logo?: string; // 校徽/机构 logo
     institution?: string; // 学校/机构名称

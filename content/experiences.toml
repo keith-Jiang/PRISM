@@ -1,0 +1,47 @@
+type = "card"
+title = "Experiences"
+description = "Education and professional experience."
+
+[[items]]
+section = "Education"
+logo = "/pku-logo.png"
+institution = "Peking University"
+department = "School of Mathematical Sciences"
+major = "Data Science"
+degree = "Master of Science"
+date = "2025 - Present"
+link = "https://www.pku.edu.cn/"
+content = "Supervisor: Prof. Wenbin Huang. Research focus: LLM Knowledge Mechanisms and LLM Agents."
+
+[[items]]
+section = "Education"
+logo = "/dut-logo.png"
+institution = "Dalian University of Technology"
+department = "School of Mathematical Sciences"
+major = "Mathematics and Applied Mathematics"
+degree = "Bachelor of Science"
+date = "2021 - 2025"
+link = "https://www.dlut.edu.cn/"
+content = "GPA: 91.01/100; Rank: 1/61. Awards: National Scholarship (2023), Outstanding Graduate of Liaoning Province (2025), and Kaggle Silver Medal (Top 5%), Optiver - Trading at the Close (2023)."
+
+[[items]]
+section = "Internships"
+logo = "/aaig-logo.png"
+institution = "Alibaba Group"
+department = "Alibaba Artificial Intelligence Governance Laboratory (AAIG), Alibaba Security"
+major = "AI Safety & Governance"
+degree = "Research Intern"
+date = "2026.1 - Present"
+link = "https://s.alibaba.com/aaig"
+content = "Focused on safe, reliable, and trustworthy artificial intelligence."
+
+[[items]]
+section = "Internships"
+logo = "/bimsa-logo.png"
+institution = "Q-Lab"
+department = "Beijing Institute of Mathematical Sciences and Applications (BIMSA)"
+major = "LLMs & Open Information Extraction"
+degree = "Research Intern"
+date = "2025.3 - 2025.9"
+link = "https://qingyan-qlab.github.io/"
+content = "Advised by Researcher Mingming Sun. Conducted research on Open Information Extraction (OIE) tasks to bridge the gap between Large Language Models and structured knowledge representation."

@@ -30,6 +30,7 @@ export interface LocaleMessages {
     about: string;
     news: string;
     selectedPublications: string;
+    selectedProjects: string;
     viewAll: string;
   };
   publications: {
@@ -37,6 +38,7 @@ export interface LocaleMessages {
     filters: string;
     year: string;
     type: string;
+    tags: string;
     noResults: string;
     abstract: string;
     bibtex: string;
@@ -80,6 +82,7 @@ const en: LocaleMessages = {
     about: 'About',
     news: 'News',
     selectedPublications: 'Selected Publications',
+    selectedProjects: 'Selected Projects',
     viewAll: 'View All',
   },
   publications: {
@@ -87,6 +90,7 @@ const en: LocaleMessages = {
     filters: 'Filters',
     year: 'Year',
     type: 'Type',
+    tags: 'Tags',
     noResults: 'No publications found matching your criteria.',
     abstract: 'Abstract',
     bibtex: 'BibTeX',
@@ -130,6 +134,7 @@ const zh: LocaleMessages = {
     about: '关于我',
     news: '动态',
     selectedPublications: '精选论文',
+    selectedProjects: '精选项目',
     viewAll: '查看全部',
   },
   publications: {
@@ -137,6 +142,7 @@ const zh: LocaleMessages = {
     filters: '筛选',
     year: '年份',
     type: '类型',
+    tags: '标签',
     noResults: '没有找到符合条件的论文。',
     abstract: '摘要',
     bibtex: 'BibTeX',

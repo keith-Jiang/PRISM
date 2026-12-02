@@ -91,17 +91,21 @@ function buildLocalizedConfigMaps(
 ): {
   navigationByLocale: Record<string, SiteConfig['navigation']>;
   siteTitleByLocale: Record<string, string>;
-  lastUpdatedByLocale: Record<string, string | undefined>;
+  lastUpdatedByLocale: Record<string, string>;
 } {
   const navigationByLocale: Record<string, SiteConfig['navigation']> = {};
   const siteTitleByLocale: Record<string, string> = {};
-  const lastUpdatedByLocale: Record<string, string | undefined> = {};
+  const lastUpdatedByLocale: Record<string, string> = {};
+  const buildDate = new Date();
 
   for (const locale of locales) {
     const localizedConfig = getConfig(locale);
     navigationByLocale[locale] = localizedConfig.navigation;
     siteTitleByLocale[locale] = localizedConfig.site.title;
-    lastUpdatedByLocale[locale] = localizedConfig.site.last_updated;
+    lastUpdatedByLocale[locale] = buildDate.toLocaleDateString(
+      locale === 'zh' ? 'zh-CN' : 'en-US',
+      { year: 'numeric', month: 'long', day: 'numeric' }
+    );
   }
 
   return {
@@ -171,7 +175,6 @@ export default function RootLayout({
             <Navigation
               items={config.navigation}
               siteTitle={config.site.title}
-              enableOnePageMode={config.features.enable_one_page_mode}
               i18n={runtimeI18n}
               itemsByLocale={navigationByLocale}
               siteTitleByLocale={siteTitleByLocale}
@@ -180,7 +183,6 @@ export default function RootLayout({
               {children}
             </main>
             <Footer
-              lastUpdated={config.site.last_updated}
               lastUpdatedByLocale={lastUpdatedByLocale}
               defaultLocale={runtimeI18n.defaultLocale}
             />
