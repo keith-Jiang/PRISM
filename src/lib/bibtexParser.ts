@@ -76,7 +76,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
     const journal = cleanBibTeXString(tags.journal).replace(/^arXiv preprint arXiv:(\S+)/i, 'arXiv:$1');
     const conference = cleanBibTeXString(tags.booktitle);
     const venue = formatPublicationVenue(conference, journal, year);
-    const venueTag = formatPublicationVenueTag(conference, journal, type, year);
+    const venueTag = cleanBibTeXString(tags.venue_tag) || formatPublicationVenueTag(conference, journal, type, year);
 
     // Create publication object
     const publication: Publication = {
@@ -106,10 +106,11 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       abstract: cleanBibTeXString(tags.abstract),
       description: cleanBibTeXString(tags.description || tags.note),
       selected,
+      sortOrder: parseInt(tags.sort_order) || undefined,
       preview,
 
       // Store original BibTeX (excluding custom fields)
-      bibtex: reconstructBibTeX(entry, ['selected', 'citations', 'preview', 'description', 'keywords', 'tags', 'code']),
+      bibtex: reconstructBibTeX(entry, ['selected', 'sort_order', 'citations', 'preview', 'venue_tag', 'description', 'keywords', 'tags', 'code']),
     };
 
     // Clean up undefined fields

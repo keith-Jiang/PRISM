@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
 import {
     MagnifyingGlassIcon,
     FunnelIcon,
@@ -229,12 +230,37 @@ export default function PublicationsList({ config, publications }: PublicationsL
                     filteredPublications.map((pub, index) => (
                         <article
                             key={pub.id}
-                            className="grid grid-cols-[2rem_minmax(0,1fr)] sm:grid-cols-[3rem_minmax(0,1fr)] gap-3 sm:gap-5 py-7 border-b border-neutral-200 dark:border-neutral-800"
+                            className={cn(
+                                "grid grid-cols-[2rem_minmax(0,1fr)] gap-3 sm:gap-5 py-7 border-b border-neutral-200 dark:border-neutral-800",
+                                pub.preview
+                                    ? "sm:grid-cols-[3rem_minmax(0,1fr)] md:grid-cols-[3rem_16rem_minmax(0,1fr)]"
+                                    : "sm:grid-cols-[3rem_minmax(0,1fr)]"
+                            )}
                         >
                             <span className="font-mono text-xs text-neutral-400 pt-2">
                                 {String(index + 1).padStart(2, '0')}
                             </span>
-                            <div className="min-w-0">
+                            {pub.preview && (
+                                <a
+                                    href={pub.url || (pub.doi ? `https://doi.org/${pub.doi}` : undefined)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`${pub.title} project page`}
+                                    className="col-start-2 row-start-1 self-start overflow-hidden rounded-lg border border-neutral-200 bg-white dark:border-neutral-800"
+                                >
+                                    <Image
+                                        src={pub.preview}
+                                        alt={`${pub.title} overview`}
+                                        width={1320}
+                                        height={621}
+                                        className="h-auto w-full"
+                                    />
+                                </a>
+                            )}
+                            <div className={cn(
+                                "min-w-0",
+                                pub.preview && "col-start-2 row-start-2 md:col-start-3 md:row-start-1"
+                            )}>
                                 <h3 className="text-xl sm:text-2xl font-serif font-semibold text-primary leading-snug mb-3">
                                     {(pub.url || pub.doi) ? (
                                         <a href={pub.url || `https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
