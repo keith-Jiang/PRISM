@@ -70,13 +70,12 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
     // Parse selected field (convert string to boolean)
     const selected = tags.selected === 'true' || tags.selected === 'yes';
 
-    // Parse preview field (remove braces if present)
-    const preview = tags.preview?.replace(/[{}]/g, '');
 
     const journal = cleanBibTeXString(tags.journal).replace(/^arXiv preprint arXiv:(\S+)/i, 'arXiv:$1');
     const conference = cleanBibTeXString(tags.booktitle);
     const venue = formatPublicationVenue(conference, journal, year);
     const venueTag = cleanBibTeXString(tags.venue_tag) || formatPublicationVenueTag(conference, journal, type, year);
+    const figures = parsePublicationTagList(tags.figures);
 
     // Create publication object
     const publication: Publication = {
@@ -107,10 +106,10 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       description: cleanBibTeXString(tags.description || tags.note),
       selected,
       sortOrder: parseInt(tags.sort_order) || undefined,
-      preview,
+      figures,
 
       // Store original BibTeX (excluding custom fields)
-      bibtex: reconstructBibTeX(entry, ['selected', 'sort_order', 'citations', 'preview', 'venue_tag', 'description', 'keywords', 'tags', 'code']),
+      bibtex: reconstructBibTeX(entry, ['selected', 'sort_order', 'citations', 'figures', 'venue_tag', 'description', 'keywords', 'tags', 'code']),
     };
 
     // Clean up undefined fields

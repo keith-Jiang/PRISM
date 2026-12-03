@@ -43,7 +43,7 @@ export interface Publication {
   featured?: boolean;
   selected?: boolean;
   sortOrder?: number;
-  preview?: string;
+  figures?: string[];
   summary?: string;
   researchArea: ResearchArea;
   description?: string;

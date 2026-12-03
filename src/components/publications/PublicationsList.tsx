@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Image from 'next/image';
 import {
     MagnifyingGlassIcon,
     FunnelIcon,
@@ -11,6 +10,7 @@ import {
     TagIcon,
     ClipboardDocumentIcon,
     DocumentTextIcon,
+    PhotoIcon,
     CodeBracketIcon
 } from '@heroicons/react/24/outline';
 import { Publication } from '@/types/publication';
@@ -20,6 +20,7 @@ import { useMessages } from '@/lib/i18n/useMessages';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 import { filterPublications, getPublicationTags } from '@/lib/publicationFilters';
 import PublicationVenueTag from '@/components/publications/PublicationVenueTag';
+import PublicationFigureGallery from '@/components/publications/PublicationFigureGallery';
 
 interface PublicationsListProps {
     config: PublicationPageConfig;
@@ -37,6 +38,7 @@ export default function PublicationsList({ config, publications }: PublicationsL
     const [showFilters, setShowFilters] = useState(false);
     const [expandedBibtexId, setExpandedBibtexId] = useState<string | null>(null);
     const [expandedAbstractId, setExpandedAbstractId] = useState<string | null>(null);
+    const [expandedFiguresId, setExpandedFiguresId] = useState<string | null>(null);
 
     // Extract unique years and types for filters
     const years = useMemo(() => {
@@ -230,37 +232,12 @@ export default function PublicationsList({ config, publications }: PublicationsL
                     filteredPublications.map((pub, index) => (
                         <article
                             key={pub.id}
-                            className={cn(
-                                "grid grid-cols-[2rem_minmax(0,1fr)] gap-3 sm:gap-5 py-7 border-b border-neutral-200 dark:border-neutral-800",
-                                pub.preview
-                                    ? "sm:grid-cols-[3rem_minmax(0,1fr)] md:grid-cols-[3rem_16rem_minmax(0,1fr)]"
-                                    : "sm:grid-cols-[3rem_minmax(0,1fr)]"
-                            )}
+                            className="grid grid-cols-[2rem_minmax(0,1fr)] sm:grid-cols-[3rem_minmax(0,1fr)] gap-3 sm:gap-5 py-7 border-b border-neutral-200 dark:border-neutral-800"
                         >
                             <span className="font-mono text-xs text-neutral-400 pt-2">
                                 {String(index + 1).padStart(2, '0')}
                             </span>
-                            {pub.preview && (
-                                <a
-                                    href={pub.url || (pub.doi ? `https://doi.org/${pub.doi}` : undefined)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={`${pub.title} project page`}
-                                    className="col-start-2 row-start-1 self-start overflow-hidden rounded-lg border border-neutral-200 bg-white dark:border-neutral-800"
-                                >
-                                    <Image
-                                        src={pub.preview}
-                                        alt={`${pub.title} overview`}
-                                        width={1320}
-                                        height={621}
-                                        className="h-auto w-full"
-                                    />
-                                </a>
-                            )}
-                            <div className={cn(
-                                "min-w-0",
-                                pub.preview && "col-start-2 row-start-2 md:col-start-3 md:row-start-1"
-                            )}>
+                            <div className="min-w-0">
                                 <h3 className="text-xl sm:text-2xl font-serif font-semibold text-primary leading-snug mb-3">
                                     {(pub.url || pub.doi) ? (
                                         <a href={pub.url || `https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
@@ -281,9 +258,9 @@ export default function PublicationsList({ config, publications }: PublicationsL
                                         </span>
                                     ))}
                                 </p>
-                                <p className="mb-3 text-xs sm:text-sm font-mono leading-relaxed text-neutral-500">
+                                <p className="mb-3 text-xs sm:text-sm font-mono leading-6 text-neutral-500">
                                     <PublicationVenueTag label={pub.venueTag} />
-                                    <span>{pub.venue}</span>
+                                    <span className="align-middle">{pub.venue}</span>
                                 </p>
 
                                 {pub.description && (
@@ -305,6 +282,20 @@ export default function PublicationsList({ config, publications }: PublicationsL
                                         >
                                             <DocumentTextIcon className="h-3 w-3 mr-1.5" />
                                             {messages.publications.abstract}
+                                        </button>
+                                    )}
+                                    {pub.figures && pub.figures.length > 0 && (
+                                        <button
+                                            onClick={() => setExpandedFiguresId(expandedFiguresId === pub.id ? null : pub.id)}
+                                            className={cn(
+                                                "inline-flex items-center px-3 py-1 rounded-md text-xs font-medium transition-colors",
+                                                expandedFiguresId === pub.id
+                                                    ? "bg-accent text-white"
+                                                    : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white"
+                                            )}
+                                        >
+                                            <PhotoIcon className="h-3 w-3 mr-1.5" />
+                                            {messages.publications.figure}
                                         </button>
                                     )}
                                     {pub.bibtex && (
@@ -348,6 +339,17 @@ export default function PublicationsList({ config, publications }: PublicationsL
                                                     {pub.abstract}
                                                 </p>
                                             </div>
+                                        </motion.div>
+                                    ) : null}
+                                    {expandedFiguresId === pub.id && pub.figures?.length ? (
+                                        <motion.div
+                                            key="figures"
+                                            initial={{ opacity: 0, height: 0 }}
+                                            animate={{ opacity: 1, height: 'auto' }}
+                                            exit={{ opacity: 0, height: 0 }}
+                                            className="overflow-hidden mt-4"
+                                        >
+                                            <PublicationFigureGallery figures={pub.figures} title={pub.title} />
                                         </motion.div>
                                     ) : null}
                                     {expandedBibtexId === pub.id && pub.bibtex ? (

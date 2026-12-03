@@ -56,9 +56,9 @@ export default function SelectedPublications({ publications, title }: SelectedPu
                                         </span>
                                     ))}
                                 </p>
-                                <p className="mb-2 text-xs leading-relaxed text-neutral-500 font-mono">
+                                <p className="mb-2 text-xs leading-6 text-neutral-500 font-mono">
                                     <PublicationVenueTag label={pub.venueTag} />
-                                    <span>{pub.venue}</span>
+                                    <span className="align-middle">{pub.venue}</span>
                                 </p>
                             </div>
                         </div>

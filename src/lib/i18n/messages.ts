@@ -41,6 +41,7 @@ export interface LocaleMessages {
     tags: string;
     noResults: string;
     abstract: string;
+    figure: string;
     bibtex: string;
     code: string;
   };
@@ -93,6 +94,7 @@ const en: LocaleMessages = {
     tags: 'Tags',
     noResults: 'No publications found matching your criteria.',
     abstract: 'Abstract',
+    figure: 'Figure',
     bibtex: 'BibTeX',
     code: 'Code',
   },
@@ -145,6 +147,7 @@ const zh: LocaleMessages = {
     tags: '标签',
     noResults: '没有找到符合条件的论文。',
     abstract: '摘要',
+    figure: '图片',
     bibtex: 'BibTeX',
     code: '代码',
   },
