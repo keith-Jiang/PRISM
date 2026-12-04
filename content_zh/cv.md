@@ -33,9 +33,9 @@
 Mingming Sun, **Runze Jiang**, Zhu Zhangchenxi, Minlong Peng, Yunfeng Cai\
 *ACL 2026*
 
-**[From Organizational Context to Reliable Work: A Survey on Organizational Intelligence of LLM](https://organizational-intelligence.github.io/?lang=en#top)**\
-Xuekun Zhang, Yu Mi, Yan Wang, Yuzhou Chen, Yifan Zhu, Zhixuan Chu, **Runze Jiang**, Yichen Sun, Qirui Liu, Yabo Chen, Long Ma, Chen Deng, Zhizhi Peng, Shuaike Dong, Liu Yang, Zhujun Xue, Boran Jin, Yitong Yang, Zhen Wang, Zhen Bi, Dongyuan Li, Bingyu Zhu, Longtao Huang, Kui Ren\
-*Survey manuscript, 2026* · [Reading List](https://github.com/organizational-intelligence/Awesome-organizational-intelligence)
+**[From Organizational Context to Reliable Work: A Survey on Organizational Intelligence of LLM](https://www.preprints.org/manuscript/202612.0462/v1)**\
+Xuekun Zhang, Yu Mi, Yan Wang, Yuzhou Chen, Yifan Zhu, Zhixuan Chu, **Runze Jiang**, Yichen Sun, Qirui Liu, Licheng Pan, Han Zheng, Boxuan Wang, Yabo Chen, Long Ma, Cheng Deng, Zhizhi Peng, Shuaike Dong, Liu Yang, Zhujun Xue, Boran Jin, Zhen Wang, Yitong Yang, Zhen Bi, Dongyuan Li, Bingyu Zhu, Longtao Huang, Kui Ren\
+*Preprints, 2026* · [DOI](https://doi.org/10.20944/preprints202612.0462.v1) · [Project](https://organizational-intelligence.github.io/?lang=en#top) · [Reading List](https://github.com/organizational-intelligence/Awesome-organizational-intelligence)
 
 **[Weakness Localization Is Not Enough: State-Aware Recursive Knowledge Improvement for Large Language Models](https://arxiv.org/abs/2610.36811)**\
 **Runze Jiang**, Yan Wang, Boran Jin, Bingyu Zhu, Longtao Huang\
