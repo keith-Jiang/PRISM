@@ -4,7 +4,8 @@ title = "About Me"
 [profile]
 research_interests = [
   "LLM Knowledge Mechanisms",
-  "LLM Agent"
+  "Context and Memory in LLMs",
+  "Enterprise Agents"
 ]
 
 [[sections]]

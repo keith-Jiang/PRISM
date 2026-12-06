@@ -4,7 +4,8 @@ title = "关于我"
 [profile]
 research_interests = [
   "大模型知识机理",
-  "LLM Agent"
+  "大模型上下文与记忆",
+  "企业智能体"
 ]
 
 [[sections]]
